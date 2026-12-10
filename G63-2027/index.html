@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="A local, interactive Mercedes-AMG G 63 inspired digital cockpit simulator.">
+  <title>G 63 — Digital Cockpit Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">★</span><span><b>AMG</b><small>G 63 · DIGITAL COCKPIT</small></span></div>
+      <div class="top-status"><span class="live-dot"></span><span id="clock">--:--</span><span class="top-divider"></span><span id="weather">24° <small>OUTSIDE</small></span></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="soundBtn" aria-label="Toggle sound" title="Sound">♫</button>
+        <button class="icon-btn" id="fullscreenBtn" aria-label="Toggle full screen" title="Full screen">⛶</button>
+        <button class="icon-btn" id="powerBtn" aria-label="Shutdown simulator" title="Power">⏻</button>
+      </div>
+    </header>
+
+    <section class="cluster-frame" aria-label="Digital instrument cluster">
+      <div class="cluster-head"><div><span class="eyebrow" id="themeEyebrow">AMG PERFORMANCE</span><h1 id="modeTitle">COMFORT</h1></div><div class="head-center"><span class="g-badge">G</span><span>Mercedes-AMG<br><b>G 63</b></span></div><div class="head-right"><span class="drive-state" id="driveState">READY</span><span class="date" id="dateText">--</span></div></div>
+      <div class="main-display" id="mainDisplay">
+        <section class="gauge-side" aria-label="Tachometer">
+          <div class="gauge-caption"><span>ENGINE SPEED</span><b><span id="rpmLabel">1,050</span> <small>RPM</small></b></div>
+          <div class="dial-wrap"><svg class="dial" viewBox="0 0 220 220" aria-hidden="true"><circle class="dial-track" cx="110" cy="110" r="91"/><circle class="dial-progress rpm-progress" id="rpmArc" cx="110" cy="110" r="91"/><circle class="dial-redline" cx="110" cy="110" r="91"/></svg><div class="dial-center"><div class="dial-number" id="rpmBig">1.1</div><div class="dial-unit">× 1000 RPM</div><div class="rpm-tag">AMG V8 BITURBO</div></div><div class="dial-ticks" id="rpmTicks"></div></div>
+          <div class="gauge-scale"><span>0</span><span>2</span><span>4</span><span>6</span><span class="red">8</span></div>
+        </section>
+
+        <section class="center-display" aria-label="Vehicle speed and trip data">
+          <div class="center-top"><span class="road-icon">⌁</span><span id="roadName">AL KHAIL ROAD</span><span class="limit-sign"><small>LIMIT</small><b id="speedLimit">120</b></span></div>
+          <div class="speed-wrap"><div class="speed-value" id="speedValue">0</div><span class="speed-unit" id="speedUnit">km/h</span></div>
+          <div class="speed-caption" id="speedCaption">VEHICLE SPEED</div>
+          <div class="gear-row"><div class="gear-current" id="gearCurrent">P</div><div class="gear-label">TRANSMISSION <b id="gearDescription">PARK</b></div><div class="gear-next" id="gearNumber">1</div></div>
+          <div class="center-data"><div><span>RANGE</span><b><i id="rangeValue">386</i> <small>km</small></b></div><div><span>FUEL</span><div class="fuel-mini"><span id="fuelFill"></span></div><b id="fuelValue">68%</b></div><div><span>TRIP A</span><b><i id="tripA">0.0</i> <small>km</small></b></div></div>
+        </section>
+
+        <section class="gauge-side right-gauge" aria-label="Speedometer">
+          <div class="gauge-caption"><span>VEHICLE SPEED</span><b><span id="speedSide">0</span> <small id="sideUnit">KM/H</small></b></div>
+          <div class="dial-wrap"><svg class="dial" viewBox="0 0 220 220" aria-hidden="true"><circle class="dial-track" cx="110" cy="110" r="91"/><circle class="dial-progress speed-progress" id="speedArc" cx="110" cy="110" r="91"/></svg><div class="dial-center"><div class="dial-number speed-dial-number" id="speedDial">0</div><div class="dial-unit" id="speedDialUnit">KM/H</div><div class="rpm-tag">MAX 300 KM/H</div></div><div class="dial-ticks" id="speedTicks"></div></div>
+          <div class="gauge-scale"><span>0</span><span>75</span><span>150</span><span>225</span><span>300</span></div>
+        </section>
+      </div>
+
+      <div class="alt-layout" id="altLayout" hidden>
+        <div class="nav-panel" id="navPanel"><div class="panel-kicker">LIVE NAVIGATION <span>SIMULATED ROUTE</span></div><div class="map-box"><div class="map-grid"></div><svg viewBox="0 0 600 250" preserveAspectRatio="none"><path class="route-shadow" d="M30 210 C120 205 100 130 200 145 S300 55 370 95 S480 55 570 30"/><path class="route-line" d="M30 210 C120 205 100 130 200 145 S300 55 370 95 S480 55 570 30"/><circle class="map-pin" cx="370" cy="95" r="7"/></svg><div class="map-label start">DUBAI MARINA</div><div class="map-label end">DOWNTOWN<br>DUBAI</div><div class="map-car">▲</div></div><div class="route-stats"><div><span>ARRIVAL</span><b>12:48</b></div><div><span>DISTANCE</span><b>18.4 km</b></div><div><span>TIME</span><b>21 min</b></div><button class="small-button" id="routeBtn">RECALCULATE</button></div><div class="turn-card"><span class="turn-arrow">↗</span><div><small>IN 450 M · SHEIKH ZAYED RD</small><b>Keep right</b></div></div></div>
+        <div class="offroad-panel" id="offroadPanel"><div class="panel-kicker">OFF-ROAD COCKPIT <span>4MATIC · LOW RANGE</span></div><div class="offroad-grid"><div class="offroad-compass"><div class="compass-ring"><span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">W</span><i class="compass-needle"></i></div><b id="headingValue">042°</b><small>HEADING</small></div><div class="off-stat"><span>ALTITUDE</span><b><i id="altitudeValue">12</i> <small>m</small></b><div class="mini-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="off-stat"><span>INCLINATION</span><b><i id="pitchValue">0.0</i> <small>°</small></b><div class="angle-meter"><i id="pitchNeedle"></i></div></div><div class="off-stat"><span>ROLL ANGLE</span><b><i id="rollValue">0.0</i> <small>°</small></b><div class="angle-meter"><i id="rollNeedle"></i></div></div><div class="off-stat"><span>STEERING ANGLE</span><b><i id="steeringValue">0</i> <small>°</small></b><div class="steer-wheel">◉</div></div><div class="diff-card"><span>DIFFERENTIAL LOCKS</span><b id="diffState">UNLOCKED</b><button id="diffBtn" class="small-button">TOGGLE REAR LOCK</button></div><div class="drive-card"><span>DRIVE SYSTEM</span><b>4MATIC <small>+</small></b><div class="axles"><i>FRONT</i><b>●━━━━●</b><i>REAR</i></div><small>LOW RANGE <strong id="lowRangeState">OFF</strong></small><button class="small-button" id="lowRangeBtn">TOGGLE LOW RANGE</button></div></div></div>
+      </div>
+
+      <div class="warning-strip" id="warningStrip" aria-live="polite"></div>
+      <div class="info-strip">
+        <div class="info-item"><span>COOLANT</span><b><i id="coolantValue">88</i>°</b><div class="micro-bar"><i id="coolantBar"></i></div></div><div class="info-item"><span>OIL TEMP</span><b><i id="oilTempValue">96</i>°</b><div class="micro-bar"><i id="oilBar"></i></div></div><div class="info-item"><span>OIL PRESSURE</span><b><i id="oilPressureValue">2.4</i> <small>bar</small></b><div class="micro-bar"><i id="pressureBar"></i></div></div><div class="info-item"><span>BATTERY</span><b><i id="batteryValue">14.2</i> <small>V</small></b><div class="micro-bar"><i id="batteryBar"></i></div></div><div class="info-item"><span>AVG. CONSUMPTION</span><b><i id="avgConsumption">14.8</i> <small>L/100</small></b><div class="micro-bar"><i id="consumptionBar"></i></div></div><div class="info-item"><span>ODOMETER</span><b><i id="odometerValue">12,846</i> <small>km</small></b><div class="micro-bar"><i style="width:45%"></i></div></div></div>
+      <div class="cluster-footer"><span><i class="status-pip"></i> SIMULATION ACTIVE · NO VEHICLE CONNECTION</span><span id="themeName">SUPERSPORT</span><span>OUTSIDE <b id="outsideTemp">24°</b> <span class="footer-divider">|</span> <span id="tripBFooter">TRIP B 0.0 KM</span></span></div>
+    </section>
+
+    <section class="control-deck" aria-label="Simulator controls">
+      <div class="deck-group mode-control"><label>DRIVING MODE</label><div class="mode-buttons" id="modeButtons"><button data-mode="Comfort" class="active">COMFORT</button><button data-mode="Sport">SPORT</button><button data-mode="Sport+">SPORT+</button><button data-mode="Individual">INDIVIDUAL</button><button data-mode="Race">RACE</button></div></div>
+      <div class="deck-group theme-control"><label>DISPLAY STYLE</label><select id="themeSelect" aria-label="Display theme"><option>Supersport</option><option>Sport</option><option>Classic</option><option>Understated</option><option>Navigation</option><option>Off-Road</option></select></div>
+      <div class="deck-group pedal-control"><label>THROTTLE / BRAKE</label><div class="pedals"><button id="brakeBtn" class="pedal brake"><span>◀</span><b>BRAKE</b><small>HOLD TO APPLY</small></button><button id="acceleratorBtn" class="pedal accelerator"><span>⌁</span><b>ACCELERATE</b><small>HOLD TO DRIVE</small></button></div></div>
+      <div class="deck-group transmission-control"><label>GEAR SELECTOR</label><div class="gear-selector"><button data-gear="P" class="gear-select active">P</button><button data-gear="R" class="gear-select">R</button><button data-gear="N" class="gear-select">N</button><button data-gear="D" class="gear-select">D</button><button id="shiftDown" class="shift-btn" aria-label="Shift down">−</button><button id="shiftUp" class="shift-btn" aria-label="Shift up">+</button></div></div>
+      <div class="deck-group wheel-control"><label>STEERING INPUT</label><div class="steering-controls"><button id="steerLeft" aria-label="Steer left">◀</button><div class="wheel-visual">◎</div><button id="steerRight" aria-label="Steer right">▶</button></div><small>← / → KEYS</small></div>
+      <div class="deck-group nav-control"><label>CLUSTER MENU</label><div class="menu-buttons"><button data-menu="vehicle">VEHICLE</button><button data-menu="display">DISPLAY</button><button data-menu="trip">TRIP</button><button data-menu="settings">SETTINGS</button><button data-menu="diagnostics">WARNINGS</button></div></div>
+    </section>
+
+    <section class="status-row"><div class="status-tile"><span>DRIVE PROGRAM</span><b id="driveProgram">COMFORT</b></div><div class="status-tile"><span>GEAR</span><b id="gearStatus">P · PARK</b></div><div class="status-tile"><span>ENGINE</span><b><i class="live-dot"></i> RUNNING</b></div><div class="status-tile"><span>ASSIST</span><b id="assistStatus">ACTIVE</b></div><div class="status-tile status-hint"><span>KEYBOARD SHORTCUTS</span><b>↑ ACCELERATE · SPACE BRAKE · M MODES</b></div></section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><span class="eyebrow">AMG CONTROL CENTER</span><h2 id="modalTitle">SETTINGS</h2></div><button id="modalClose" class="icon-btn" aria-label="Close menu">×</button></div><div class="modal-body" id="modalBody"></div></section></div>
+  <div class="boot-screen" id="bootScreen"><div class="boot-star">★</div><div class="boot-wordmark">Mercedes-Benz</div><div class="boot-model">G 63</div><div class="boot-line"><i></i></div><span class="boot-status">AMG · ENGINE STARTING</span><button id="startBtn">START SIMULATION</button></div>
+  <script src="script.js"></script>
+</body>
+</html>
